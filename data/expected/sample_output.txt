@@ -1,0 +1,996 @@
+CONFIG_OK: Level 1 (2W=40, CAR=40, SUV=15, EV_CAR=10)
+CONFIG_OK: Level 2 (2W=30, CAR=45, SUV=15, EV_CAR=10)
+CONFIG_OK: Level 3 (2W=30, CAR=45, SUV=15, EV_CAR=5)
+WALLET_SET: KA01WL1001 = Rs 1000.00
+WALLET_SET: KA01WL1003 = Rs 300.00
+WALLET_SET: KA01WL1006 = Rs 50.00
+WALLET_SET: KA01EV0002 = Rs 1000.00
+WALLET_SET: KA01EV0005 = Rs 500.00
+WALLET_SET: KA01EV0007 = Rs 800.00
+WALLET_SET: KA01PS0001 = Rs 500.00
+RESERVED: KA01RS0001 at 2026-10-01 10:00
+PASS_ISSUED: P-01 for KA01PS0001 (CAR) valid 2026-10-01..2026-10-31 Rs 2500.00
+PASS_ISSUED: P-02 for KA01PS0002 (TWO_WHEELER) valid 2026-10-01..2026-10-31 Rs 800.00
+PASS_ISSUED: P-03 for KA01PS0003 (CAR) valid 2026-10-01..2026-10-31 Rs 2500.00
+PASS_ISSUED: P-04 for KA01PS0004 (SUV) valid 2026-09-01..2026-09-30 Rs 3750.00
+PASS_RENEWED: P-04 valid until 2026-10-31 (Rs 3750.00)
+PASS_ISSUED: P-05 for KA01PS0005 (CAR) valid 2026-10-02..2026-10-31 Rs 2500.00
+PASS_ISSUED: P-06 for KA01PS0006 (TWO_WHEELER) valid 2026-10-02..2026-10-31 Rs 800.00
+ADMITTED: VIS-0001 KA01OS0001 -> L1-CAR-001
+ADMITTED: VIS-0002 KA01PS0004 -> L1-SUV-001
+ADMITTED: VIS-0003 KA01AA0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0001
+Visit ID     : VIS-0003
+Plate        : KA01AA0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 08:00
+Exit         : 2026-10-01 08:15
+Duration     : 15 min (0h 15m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+GRACE_FREE         Grace period <= 15 min (BR-08)                    Rs 0.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 0.00
+GST @ 18% (Parking)   : Rs 0.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 0.00
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0004 KA01AA0002 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0002
+Visit ID     : VIS-0004
+Plate        : KA01AA0002
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 08:30
+Exit         : 2026-10-01 10:30
+Duration     : 120 min (2h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 40.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 40.00
+GST @ 18% (Parking)   : Rs 7.20
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 47.20
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0005 KA01AA0003 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0003
+Visit ID     : VIS-0005
+Plate        : KA01AA0003
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 09:00
+Exit         : 2026-10-01 11:01
+Duration     : 121 min (2h 01m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 70.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 70.00
+GST @ 18% (Parking)   : Rs 12.60
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 82.60
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0006 KA01TW0001 -> L1-TWO_WHEELER-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0004
+Visit ID     : VIS-0006
+Plate        : KA01TW0001
+Vehicle Type : TWO_WHEELER (EV: NO)
+Bay          : L1-TWO_WHEELER-001 (TWO_WHEELER)
+Entry        : 2026-10-01 09:15
+Exit         : 2026-10-01 12:45
+Duration     : 210 min (3h 30m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 35.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 35.00
+GST @ 18% (Parking)   : Rs 6.30
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 41.30
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0007 KA01SV0001 -> L1-SUV-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0005
+Visit ID     : VIS-0007
+Plate        : KA01SV0001
+Vehicle Type : SUV (EV: NO)
+Bay          : L1-SUV-002 (SUV)
+Entry        : 2026-10-01 09:30
+Exit         : 2026-10-01 13:30
+Duration     : 240 min (4h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 150.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 150.00
+GST @ 18% (Parking)   : Rs 27.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 177.00
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0008 KA01EV0001 -> L1-EV_CAR-001
+CHARGED: KA01EV0001 total=15.00 kWh state=IDLE
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0006
+Visit ID     : VIS-0008
+Plate        : KA01EV0001
+Vehicle Type : CAR (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-01 10:00
+Exit         : 2026-10-01 13:00
+Duration     : 180 min (3h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 70.00
+EV_ENERGY          EV charging (15.00 kWh x Rs 18) (BR-21)         Rs 270.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 70.00
+GST @ 18% (Parking)   : Rs 12.60
+EV Energy Subtotal    : Rs 270.00
+GST @ 5% (EV Energy)  : Rs 13.50
+Grand Total           : Rs 366.10
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0009 KA01EV0002 -> L1-EV_CAR-001
+CHARGED: KA01EV0002 total=22.50 kWh state=IDLE
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0007
+Visit ID     : VIS-0009
+Plate        : KA01EV0002
+Vehicle Type : CAR (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-01 10:30
+Exit         : 2026-10-01 15:30
+Duration     : 300 min (5h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 130.00
+EV_IDLE            EV idle fee after 120m at 100% (BR-22)           Rs 60.00
+EV_ENERGY          EV charging (22.50 kWh x Rs 18) (BR-21)         Rs 405.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 190.00
+GST @ 18% (Parking)   : Rs 34.20
+EV Energy Subtotal    : Rs 405.00
+GST @ 5% (EV Energy)  : Rs 20.25
+Grand Total           : Rs 649.45
+Payment Mode          : WALLET
+Status                : PAID
+=======================
+ADMITTED: VIS-0010 KA01PS0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0008
+Visit ID     : VIS-0010
+Plate        : KA01PS0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 09:00
+Exit         : 2026-10-01 17:00
+Duration     : 480 min (8h 00m)
+Pass Applied : P-01
+Overstay     : NO
+--- Fee Breakdown ---
+PASS_COVERED       Covered by monthly pass 06:00-23:00 (BR-18)       Rs 0.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 0.00
+GST @ 18% (Parking)   : Rs 0.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 0.00
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0011 KA01PS0002 -> L1-TWO_WHEELER-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0009
+Visit ID     : VIS-0011
+Plate        : KA01PS0002
+Vehicle Type : TWO_WHEELER (EV: NO)
+Bay          : L1-TWO_WHEELER-001 (TWO_WHEELER)
+Entry        : 2026-10-01 05:30
+Exit         : 2026-10-01 23:30
+Duration     : 1080 min (18h 00m)
+Pass Applied : P-02
+Overstay     : NO
+--- Fee Breakdown ---
+PASS_OUTSIDE       Outside pass window 06:00-23:00 (BR-18)          Rs 15.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 15.00
+GST @ 18% (Parking)   : Rs 2.70
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 17.70
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0012 KA01WL1001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0010
+Visit ID     : VIS-0012
+Plate        : KA01WL1001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 08:00
+Exit         : 2026-10-01 20:00
+Duration     : 720 min (12h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 300.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 300.00
+GST @ 18% (Parking)   : Rs 54.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 354.00
+Payment Mode          : WALLET
+Status                : PAID
+=======================
+ADMITTED: VIS-0013 KA01TW0002 -> L1-TWO_WHEELER-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0011
+Visit ID     : VIS-0013
+Plate        : KA01TW0002
+Vehicle Type : TWO_WHEELER (EV: NO)
+Bay          : L1-TWO_WHEELER-001 (TWO_WHEELER)
+Entry        : 2026-10-01 10:00
+Exit         : 2026-10-01 20:00
+Duration     : 600 min (10h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 80.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 80.00
+GST @ 18% (Parking)   : Rs 14.40
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 94.40
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0014 KA01LT0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0012
+Visit ID     : VIS-0014
+Plate        : KA01LT0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 11:00
+Exit         : 2026-10-01 13:00
+Duration     : 120 min (2h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+LOST_TICKET        Lost ticket parking fee (BR-15)                 Rs 500.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 500.00
+GST @ 18% (Parking)   : Rs 90.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 590.00
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0015 KA01EV0003 -> L1-EV_CAR-001
+CHARGED: KA01EV0003 total=30.00 kWh state=CHARGING
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0013
+Visit ID     : VIS-0015
+Plate        : KA01EV0003
+Vehicle Type : SUV (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-01 12:00
+Exit         : 2026-10-01 15:00
+Duration     : 180 min (3h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 105.00
+EV_ENERGY          EV charging (30.00 kWh x Rs 18) (BR-21)         Rs 540.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 105.00
+GST @ 18% (Parking)   : Rs 18.90
+EV Energy Subtotal    : Rs 540.00
+GST @ 5% (EV Energy)  : Rs 27.00
+Grand Total           : Rs 690.90
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0016 KA01MS0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0014
+Visit ID     : VIS-0016
+Plate        : KA01MS0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 14:00
+Exit         : 2026-10-01 16:00
+Duration     : 120 min (2h 00m)
+Pass Applied : NONE
+Overstay     : NO
+Notes        : PASS_MISUSE:P-03->ACTIVE
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 40.00
+PASS_MISUSE        Monthly pass misuse surcharge (BR-19)           Rs 100.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 140.00
+GST @ 18% (Parking)   : Rs 25.20
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 165.20
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0017 KA01SV0002 -> L1-SUV-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0015
+Visit ID     : VIS-0017
+Plate        : KA01SV0002
+Vehicle Type : SUV (EV: NO)
+Bay          : L1-SUV-002 (SUV)
+Entry        : 2026-10-01 18:00
+Exit         : 2026-10-01 18:10
+Duration     : 10 min (0h 10m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+GRACE_FREE         Grace period <= 15 min (BR-08)                    Rs 0.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 0.00
+GST @ 18% (Parking)   : Rs 0.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 0.00
+Payment Mode          : CASH
+Status                : PAID
+=======================
+=== DAILY COLLECTION REPORT: 2026-10-01 ===
+Paid Visits      : 15
+Rejected Entries : 0
+Failed Exits     : 0
+Overstay Flags   : 0
+--- Collections by Payment Mode ---
+CASH   :   5 visits | Rs 135.70
+CARD   :   4 visits | Rs 1540.50
+UPI    :   4 visits | Rs 596.20
+WALLET :   2 visits | Rs 1003.45
+--- Tax & Revenue Summary ---
+Parking & Idle Subtotal : Rs 1695.00
+GST @ 18%               : Rs 305.10
+EV Energy Subtotal      : Rs 1215.00
+GST @ 5%                : Rs 60.75
+Total Collected         : Rs 3275.85
+=============================================
+ADMITTED: VIS-0018 KA01NT0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0016
+Visit ID     : VIS-0018
+Plate        : KA01NT0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 19:59
+Exit         : 2026-10-02 08:59
+Duration     : 780 min (13h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 300.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 300.00
+GST @ 18% (Parking)   : Rs 54.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 354.00
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0019 KA01NT0002 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0017
+Visit ID     : VIS-0019
+Plate        : KA01NT0002
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 20:00
+Exit         : 2026-10-02 08:59
+Duration     : 779 min (12h 59m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+NIGHT_RATE         Overnight flat rate (BR-14)                     Rs 150.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 150.00
+GST @ 18% (Parking)   : Rs 27.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 177.00
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0020 KA01PS0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0018
+Visit ID     : VIS-0020
+Plate        : KA01PS0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 20:00
+Exit         : 2026-10-02 08:30
+Duration     : 750 min (12h 30m)
+Pass Applied : P-01
+Overstay     : NO
+--- Fee Breakdown ---
+NIGHT_RATE         Overnight flat rate (BR-14)                     Rs 150.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 150.00
+GST @ 18% (Parking)   : Rs 27.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 177.00
+Payment Mode          : WALLET
+Status                : PAID
+=======================
+ADMITTED: VIS-0021 KA01BK0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0019
+Visit ID     : VIS-0021
+Plate        : KA01BK0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-01 10:00
+Exit         : 2026-10-02 12:00
+Duration     : 1560 min (26h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 340.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 340.00
+GST @ 18% (Parking)   : Rs 61.20
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 401.20
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0022 KA01EV0004 -> L1-EV_CAR-001
+CHARGED: KA01EV0004 total=10.00 kWh state=IDLE
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0020
+Visit ID     : VIS-0022
+Plate        : KA01EV0004
+Vehicle Type : CAR (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-02 07:00
+Exit         : 2026-10-02 13:50
+Duration     : 410 min (6h 50m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 190.00
+EV_IDLE            EV idle fee after 120m at 100% (BR-22)          Rs 400.00
+EV_ENERGY          EV charging (10.00 kWh x Rs 18) (BR-21)         Rs 180.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 590.00
+GST @ 18% (Parking)   : Rs 106.20
+EV Energy Subtotal    : Rs 180.00
+GST @ 5% (EV Energy)  : Rs 9.00
+Grand Total           : Rs 885.20
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0023 KA01MS0002 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0021
+Visit ID     : VIS-0023
+Plate        : KA01MS0002
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-02 09:00
+Exit         : 2026-10-02 11:00
+Duration     : 120 min (2h 00m)
+Pass Applied : NONE
+Overstay     : NO
+Notes        : PASS_MISUSE:P-03->SUSPENDED
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 40.00
+PASS_MISUSE        Monthly pass misuse surcharge (BR-19)           Rs 100.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 140.00
+GST @ 18% (Parking)   : Rs 25.20
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 165.20
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0024 KA01PS0003 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0022
+Visit ID     : VIS-0024
+Plate        : KA01PS0003
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-02 12:00
+Exit         : 2026-10-02 14:00
+Duration     : 120 min (2h 00m)
+Pass Applied : NONE
+Overstay     : NO
+Notes        : PASS_SUSPENDED:P-03
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 40.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 40.00
+GST @ 18% (Parking)   : Rs 7.20
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 47.20
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0025 KA01TW0003 -> L1-TWO_WHEELER-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0023
+Visit ID     : VIS-0025
+Plate        : KA01TW0003
+Vehicle Type : TWO_WHEELER (EV: NO)
+Bay          : L1-TWO_WHEELER-001 (TWO_WHEELER)
+Entry        : 2026-10-02 10:00
+Exit         : 2026-10-02 11:00
+Duration     : 60 min (1h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+LOST_TICKET        Lost ticket parking fee (BR-15)                 Rs 200.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 200.00
+GST @ 18% (Parking)   : Rs 36.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 236.00
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0026 KA01EV0005 -> L1-EV_CAR-001
+CHARGED: KA01EV0005 total=8.00 kWh state=IDLE
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0024
+Visit ID     : VIS-0026
+Plate        : KA01EV0005
+Vehicle Type : CAR (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-02 11:00
+Exit         : 2026-10-02 12:00
+Duration     : 60 min (1h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 40.00
+EV_ENERGY          EV charging (8.00 kWh x Rs 18) (BR-21)          Rs 144.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 40.00
+GST @ 18% (Parking)   : Rs 7.20
+EV Energy Subtotal    : Rs 144.00
+GST @ 5% (EV Energy)  : Rs 7.20
+Grand Total           : Rs 198.40
+Payment Mode          : WALLET
+Status                : PAID
+=======================
+ADMITTED: VIS-0027 KA01PS0001 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0025
+Visit ID     : VIS-0027
+Plate        : KA01PS0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-02 10:00
+Exit         : 2026-10-02 18:00
+Duration     : 480 min (8h 00m)
+Pass Applied : P-01
+Overstay     : NO
+--- Fee Breakdown ---
+PASS_COVERED       Covered by monthly pass 06:00-23:00 (BR-18)       Rs 0.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 0.00
+GST @ 18% (Parking)   : Rs 0.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 0.00
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0028 KA01PS0005 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0026
+Visit ID     : VIS-0028
+Plate        : KA01PS0005
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-02 14:00
+Exit         : 2026-10-02 16:00
+Duration     : 120 min (2h 00m)
+Pass Applied : P-05
+Overstay     : NO
+--- Fee Breakdown ---
+PASS_COVERED       Covered by monthly pass 06:00-23:00 (BR-18)       Rs 0.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 0.00
+GST @ 18% (Parking)   : Rs 0.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 0.00
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0029 KA01PS0006 -> L1-TWO_WHEELER-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0027
+Visit ID     : VIS-0029
+Plate        : KA01PS0006
+Vehicle Type : TWO_WHEELER (EV: NO)
+Bay          : L1-TWO_WHEELER-001 (TWO_WHEELER)
+Entry        : 2026-10-02 15:00
+Exit         : 2026-10-02 18:00
+Duration     : 180 min (3h 00m)
+Pass Applied : P-06
+Overstay     : NO
+--- Fee Breakdown ---
+PASS_COVERED       Covered by monthly pass 06:00-23:00 (BR-18)       Rs 0.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 0.00
+GST @ 18% (Parking)   : Rs 0.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 0.00
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0030 KA01EV0006 -> L1-EV_CAR-001
+CHARGED: KA01EV0006 total=20.00 kWh state=IDLE
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0028
+Visit ID     : VIS-0030
+Plate        : KA01EV0006
+Vehicle Type : CAR (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-02 13:00
+Exit         : 2026-10-02 17:20
+Duration     : 260 min (4h 20m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 130.00
+EV_IDLE            EV idle fee after 120m at 100% (BR-22)           Rs 40.00
+EV_ENERGY          EV charging (20.00 kWh x Rs 18) (BR-21)         Rs 360.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 170.00
+GST @ 18% (Parking)   : Rs 30.60
+EV Energy Subtotal    : Rs 360.00
+GST @ 5% (EV Energy)  : Rs 18.00
+Grand Total           : Rs 578.60
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0031 KA01WL1003 -> L1-CAR-002
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0029
+Visit ID     : VIS-0031
+Plate        : KA01WL1003
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-002 (CAR)
+Entry        : 2026-10-02 16:00
+Exit         : 2026-10-02 19:00
+Duration     : 180 min (3h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 70.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 70.00
+GST @ 18% (Parking)   : Rs 12.60
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 82.60
+Payment Mode          : WALLET
+Status                : PAID
+=======================
+=== DAILY COLLECTION REPORT: 2026-10-02 ===
+Paid Visits      : 14
+Rejected Entries : 0
+Failed Exits     : 0
+Overstay Flags   : 0
+--- Collections by Payment Mode ---
+CASH   :   4 visits | Rs 401.20
+CARD   :   3 visits | Rs 1640.40
+UPI    :   4 visits | Rs 802.80
+WALLET :   3 visits | Rs 458.00
+--- Tax & Revenue Summary ---
+Parking & Idle Subtotal : Rs 2190.00
+GST @ 18%               : Rs 394.20
+EV Energy Subtotal      : Rs 684.00
+GST @ 5%                : Rs 34.20
+Total Collected         : Rs 3302.40
+=============================================
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0030
+Visit ID     : VIS-0001
+Plate        : KA01OS0001
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-001 (CAR)
+Entry        : 2026-09-30 08:00
+Exit         : 2026-10-03 11:00
+Duration     : 4500 min (75h 00m)
+Pass Applied : NONE
+Overstay     : YES
+Notes        : OVERSTAY
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 970.00
+OVERSTAY           Overstay surcharge (1 day(s) from day 4) (BR-24)  Rs 100.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 1070.00
+GST @ 18% (Parking)   : Rs 192.60
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 1262.60
+Payment Mode          : CARD
+Status                : PAID
+=======================
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0031
+Visit ID     : VIS-0002
+Plate        : KA01PS0004
+Vehicle Type : SUV (EV: NO)
+Bay          : L1-SUV-001 (SUV)
+Entry        : 2026-09-30 09:00
+Exit         : 2026-10-03 12:00
+Duration     : 4500 min (75h 00m)
+Pass Applied : P-04
+Overstay     : YES
+Notes        : OVERSTAY
+--- Fee Breakdown ---
+PASS_OUTSIDE       Outside pass window 06:00-23:00 (BR-18)         Rs 855.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 855.00
+GST @ 18% (Parking)   : Rs 153.90
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 1008.90
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0032 KA01NT0003 -> L1-CAR-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0032
+Visit ID     : VIS-0032
+Plate        : KA01NT0003
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-001 (CAR)
+Entry        : 2026-10-03 01:00
+Exit         : 2026-10-03 07:30
+Duration     : 390 min (6h 30m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+NIGHT_RATE         Overnight flat rate (BR-14)                     Rs 150.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 150.00
+GST @ 18% (Parking)   : Rs 27.00
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 177.00
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0033 KA01EV0007 -> L1-EV_CAR-001
+CHARGED: KA01EV0007 total=25.00 kWh state=IDLE
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0033
+Visit ID     : VIS-0033
+Plate        : KA01EV0007
+Vehicle Type : CAR (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-03 09:00
+Exit         : 2026-10-03 13:01
+Duration     : 241 min (4h 01m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 130.00
+EV_IDLE            EV idle fee after 120m at 100% (BR-22)            Rs 2.00
+EV_ENERGY          EV charging (25.00 kWh x Rs 18) (BR-21)         Rs 450.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 132.00
+GST @ 18% (Parking)   : Rs 23.76
+EV Energy Subtotal    : Rs 450.00
+GST @ 5% (EV Energy)  : Rs 22.50
+Grand Total           : Rs 628.26
+Payment Mode          : WALLET
+Status                : PAID
+=======================
+ADMITTED: VIS-0034 KA01EV0008 -> L1-EV_CAR-001
+CHARGED: KA01EV0008 total=12.00 kWh state=IDLE
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0034
+Visit ID     : VIS-0034
+Plate        : KA01EV0008
+Vehicle Type : CAR (EV: YES)
+Bay          : L1-EV_CAR-001 (EV_CAR)
+Entry        : 2026-10-03 10:00
+Exit         : 2026-10-03 13:10
+Duration     : 190 min (3h 10m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 100.00
+EV_ENERGY          EV charging (12.00 kWh x Rs 18) (BR-21)         Rs 216.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 100.00
+GST @ 18% (Parking)   : Rs 18.00
+EV Energy Subtotal    : Rs 216.00
+GST @ 5% (EV Energy)  : Rs 10.80
+Grand Total           : Rs 344.80
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0035 KA01SV0003 -> L1-SUV-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0035
+Visit ID     : VIS-0035
+Plate        : KA01SV0003
+Vehicle Type : SUV (EV: NO)
+Bay          : L1-SUV-001 (SUV)
+Entry        : 2026-10-03 10:00
+Exit         : 2026-10-03 16:00
+Duration     : 360 min (6h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 240.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 240.00
+GST @ 18% (Parking)   : Rs 43.20
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 283.20
+Payment Mode          : CARD
+Status                : PAID
+=======================
+ADMITTED: VIS-0036 KA01TW0004 -> L1-TWO_WHEELER-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0036
+Visit ID     : VIS-0036
+Plate        : KA01TW0004
+Vehicle Type : TWO_WHEELER (EV: NO)
+Bay          : L1-TWO_WHEELER-001 (TWO_WHEELER)
+Entry        : 2026-10-03 11:00
+Exit         : 2026-10-03 12:00
+Duration     : 60 min (1h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 15.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 15.00
+GST @ 18% (Parking)   : Rs 2.70
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 17.70
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ADMITTED: VIS-0037 KA01WL1006 -> L1-CAR-001
+ERROR: INSUFFICIENT_WALLET_BALANCE: need Rs 82.60, available Rs 50.00
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0038
+Visit ID     : VIS-0037
+Plate        : KA01WL1006
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-001 (CAR)
+Entry        : 2026-10-03 12:00
+Exit         : 2026-10-03 15:00
+Duration     : 180 min (3h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 70.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 70.00
+GST @ 18% (Parking)   : Rs 12.60
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 82.60
+Payment Mode          : CASH
+Status                : PAID
+=======================
+ERROR: UNKNOWN_PLATE_LOST_TICKET for KA01NOPE99
+ADMITTED: VIS-0038 KA01AA0004 -> L1-CAR-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0039
+Visit ID     : VIS-0038
+Plate        : KA01AA0004
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-001 (CAR)
+Entry        : 2026-10-03 14:00
+Exit         : 2026-10-03 19:00
+Duration     : 300 min (5h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)             Rs 130.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 130.00
+GST @ 18% (Parking)   : Rs 23.40
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 153.40
+Payment Mode          : UPI
+Status                : PAID
+=======================
+ADMITTED: VIS-0039 KA01NT0004 -> L1-CAR-001
+=== PARKING RECEIPT ===
+Receipt ID   : REC-0040
+Visit ID     : VIS-0039
+Plate        : KA01NT0004
+Vehicle Type : CAR (EV: NO)
+Bay          : L1-CAR-001 (CAR)
+Entry        : 2026-10-03 22:00
+Exit         : 2026-10-03 23:00
+Duration     : 60 min (1h 00m)
+Pass Applied : NONE
+Overstay     : NO
+--- Fee Breakdown ---
+SLAB_PARKING       Parking slab charges (BR-10..BR-13)              Rs 40.00
+--- Taxes & Totals ---
+Parking/Idle Subtotal : Rs 40.00
+GST @ 18% (Parking)   : Rs 7.20
+EV Energy Subtotal    : Rs 0.00
+GST @ 5% (EV Energy)  : Rs 0.00
+Grand Total           : Rs 47.20
+Payment Mode          : CASH
+Status                : PAID
+=======================
+=== DAILY COLLECTION REPORT: 2026-10-03 ===
+Paid Visits      : 10
+Rejected Entries : 0
+Failed Exits     : 2
+Overstay Flags   : 2
+--- Collections by Payment Mode ---
+CASH   :   3 visits | Rs 147.50
+CARD   :   2 visits | Rs 1545.80
+UPI    :   4 visits | Rs 1684.10
+WALLET :   1 visits | Rs 628.26
+--- Tax & Revenue Summary ---
+Parking & Idle Subtotal : Rs 2802.00
+GST @ 18%               : Rs 504.36
+EV Energy Subtotal      : Rs 666.00
+GST @ 5%                : Rs 33.30
+Total Collected         : Rs 4005.66
+=============================================

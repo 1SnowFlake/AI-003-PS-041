@@ -1,0 +1,53 @@
+=== DAILY COLLECTION REPORT: 2026-10-01 ===
+Paid Visits      : 15
+Rejected Entries : 0
+Failed Exits     : 0
+Overstay Flags   : 0
+--- Collections by Payment Mode ---
+CASH   :   5 visits | Rs 135.70
+CARD   :   4 visits | Rs 1540.50
+UPI    :   4 visits | Rs 596.20
+WALLET :   2 visits | Rs 1003.45
+--- Tax & Revenue Summary ---
+Parking & Idle Subtotal : Rs 1695.00
+GST @ 18%               : Rs 305.10
+EV Energy Subtotal      : Rs 1215.00
+GST @ 5%                : Rs 60.75
+Total Collected         : Rs 3275.85
+=============================================
+
+=== DAILY COLLECTION REPORT: 2026-10-02 ===
+Paid Visits      : 14
+Rejected Entries : 0
+Failed Exits     : 0
+Overstay Flags   : 0
+--- Collections by Payment Mode ---
+CASH   :   4 visits | Rs 401.20
+CARD   :   3 visits | Rs 1640.40
+UPI    :   4 visits | Rs 802.80
+WALLET :   3 visits | Rs 458.00
+--- Tax & Revenue Summary ---
+Parking & Idle Subtotal : Rs 2190.00
+GST @ 18%               : Rs 394.20
+EV Energy Subtotal      : Rs 684.00
+GST @ 5%                : Rs 34.20
+Total Collected         : Rs 3302.40
+=============================================
+
+=== DAILY COLLECTION REPORT: 2026-10-03 ===
+Paid Visits      : 10
+Rejected Entries : 0
+Failed Exits     : 2
+Overstay Flags   : 2
+--- Collections by Payment Mode ---
+CASH   :   3 visits | Rs 147.50
+CARD   :   2 visits | Rs 1545.80
+UPI    :   4 visits | Rs 1684.10
+WALLET :   1 visits | Rs 628.26
+--- Tax & Revenue Summary ---
+Parking & Idle Subtotal : Rs 2802.00
+GST @ 18%               : Rs 504.36
+EV Energy Subtotal      : Rs 666.00
+GST @ 5%                : Rs 33.30
+Total Collected         : Rs 4005.66
+=============================================
