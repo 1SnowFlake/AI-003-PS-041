@@ -221,6 +221,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     args = parser.parse_args(argv)
     result = run_command_file(args.command_file)
     if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(result + "\n", encoding="utf-8")
     else:
         print(result)
