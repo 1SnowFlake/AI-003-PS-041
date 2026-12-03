@@ -131,3 +131,153 @@ Suppose a **`CAR` monthly pass holder** (`pass_id=P01`, valid, matching plate) e
 12. **`[ASSUMPTION]` Overstay for pass holders:** Continuous stay `> 72h` (`> 4320` min) flags `OVERSTAY` for all vehicles. Non-pass vehicles pay `Rs 100 * ceil((stay_minutes - 4320) / 1440)`; valid active pass holders are flagged `OVERSTAY` with Rs 0 surcharge.
 13. **`[ASSUMPTION]` GST scope & rounding:** All calculations use Python `Decimal`. 18% GST applies to parking slabs/night rate, Rs 50 EV-bay surcharge, Rs 100 pass misuse fee, Rs 20/h reservation fee, overstay fee, lost-ticket fee, and EV idle fee. 5% GST applies to EV energy fees. Each GST line is rounded separately to 2 decimal places using `ROUND_HALF_UP`.
 14. **`[ASSUMPTION]` Wallet insufficient balance outcome:** If `payment_mode == WALLET` and `wallet_balance < grand_total`, payment fails with `INSUFFICIENT_WALLET_BALANCE`; partial payment is rejected and wallet balance stays unchanged.
+
+---
+
+## 5. Class & Rule-Pipeline Diagram
+
+The billing engine uses a **plain rule-pipeline design**: a simple Python list of pure rule functions (`RULE_PIPELINE`), where each function handles one or two related BR IDs and cites the BR ID in its docstring.
+
+```mermaid
+classDiagram
+    class Visit {
+        +str visit_id
+        +str plate
+        +VehicleType vehicle_type
+        +bool is_ev
+        +datetime entry_time
+        +BayAssignment bay_assignment
+        +SessionState state
+        +bool reserved
+        +Decimal kwh_used
+        +datetime charge_complete_time
+    }
+
+    class BayAssignment {
+        +str bay_id
+        +int level
+        +BayType bay_type
+        +bool can_charge
+        +Decimal ev_bay_surcharge
+    }
+
+    class MonthlyPass {
+        +str pass_id
+        +str plate
+        +VehicleType vehicle_type
+        +date valid_from
+        +date valid_until
+        +int misuse_count
+        +PassStatus status
+    }
+
+    class ExitRequest {
+        +str plate
+        +datetime exit_time
+        +bool lost_ticket
+        +str pass_id
+        +PaymentMode payment_mode
+        +Decimal wallet_balance
+    }
+
+    class BillLine {
+        +str code
+        +str description
+        +Decimal amount
+        +Decimal gst_rate
+        +str br_id
+    }
+
+    class Receipt {
+        +str receipt_id
+        +str plate
+        +datetime entry_time
+        +datetime exit_time
+        +list~BillLine~ lines
+        +Decimal parking_gst_18
+        +Decimal ev_gst_5
+        +Decimal grand_total
+        +bool overstay_flagged
+        +PaymentMode payment_mode
+    }
+
+    class GarageManager {
+        +admit(plate, vehicle_type, is_ev, entry_time) Visit
+        +release(bay_id) None
+        +add_reservation(plate, hour_start) None
+    }
+
+    class PassManager {
+        +issue(pass_id, plate, vehicle_type, purchase_date) MonthlyPass
+        +renew(pass_id, renew_date) MonthlyPass
+        +validate_for_exit(pass_id, plate, exit_date) tuple
+    }
+
+    class BillingEngine {
+        +list~Callable~ rule_pipeline
+        +calculate_bill(visit, exit_req, pass_mgr) Receipt
+    }
+
+    class ReportFormatter {
+        +format_receipt(receipt) str
+        +format_daily_report(day, receipts) str
+    }
+
+    GarageManager "1" --> "*" Visit : creates
+    Visit "1" --> "1" BayAssignment : holds
+    BillingEngine --> Visit : reads
+    BillingEngine --> ExitRequest : reads
+    BillingEngine --> PassManager : validates pass
+    BillingEngine --> Receipt : produces
+    Receipt "1" --> "*" BillLine : contains
+    ReportFormatter --> Receipt : formats
+```
+
+---
+
+## 6. State Diagrams
+
+### Parking Session Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> ENTERED : Vehicle arrives
+    ENTERED --> REJECTED : Full and no reservation (BR-06)
+    ENTERED --> PARKED : Bay assigned (BR-01..05, BR-07)
+    PARKED --> CHARGING : Plugged in at EV_CAR bay (BR-21)
+    CHARGING --> IDLE : Reaches 100% charge (BR-22)
+    PARKED --> EXITING : Exit requested
+    CHARGING --> EXITING : Exit requested
+    IDLE --> EXITING : Exit requested
+    EXITING --> BILLED : Rule pipeline computes Receipt
+    BILLED --> PAID : Full payment accepted (BR-27, BR-28)
+    REJECTED --> [*]
+    PAID --> [*]
+```
+
+### Monthly Pass Lifecycle
+
+```mermaid
+stateDiagram-v2
+    [*] --> ACTIVE : Pass issued / pro-rated (BR-17)
+    ACTIVE --> SUSPENDED : 2 misuses in month (BR-20)
+    ACTIVE --> EXPIRED : Calendar month ends
+    SUSPENDED --> EXPIRED : Calendar month ends
+    EXPIRED --> ACTIVE : Renewed for new month
+    SUSPENDED --> ACTIVE : Renewed for new month
+```
+
+---
+
+## 7. Module Ownership & Interface Contract
+
+All modules are owned by **`1SnowFlake`** and live under `src/parking/`:
+
+| Module | File(s) | Ownership / Responsibility |
+|---|---|---|
+| **Shared Interfaces** | `src/parking/interfaces.py` | Enums (`VehicleType`, `BayType`, `SessionState`, `PassStatus`, `PaymentMode`) and dataclasses (`Visit`, `BayAssignment`, `MonthlyPass`, `ExitRequest`, `BillLine`, `Receipt`, `BillingContext`). Written first. |
+| **Garage Module** | `src/parking/garage.py` | Config parser for levels/bays/tariffs, reservation registry, capacity checks, bay allocation (BR-01 to BR-07), admission/rejection, bay release. |
+| **Pass Module** | `src/parking/passes.py` | Monthly pass manager: issue, renew, mid-month 30-day pro-rating, plate binding, misuse counter, automatic suspension at 2 misuses (BR-17, BR-19, BR-20). |
+| **Billing Module** | `src/parking/billing.py` | Time helpers, ordered `RULE_PIPELINE` of pure rule functions (grace, 24h blocks, slabs, cap, night rate, lost ticket, pass 06:00–23:00 split, overstay, EV energy/idle, GST 18%/5%, payment/wallet settlement: BR-08 to BR-28). |
+| **Reporting Module** | `src/parking/reporting.py` | Deterministic plain-text exit receipt formatter (line items, pass coverage, GST 18% & 5% separate lines, overstay flag) and daily collection report grouped by payment mode. |
+| **IO / CLI Module** | `src/parking/cli.py` | Line-based command-file parser (`CONFIG`, `RESERVE`, `PASS_ISSUE`, `PASS_RENEW`, `ENTER`, `CHARGE`, `EXIT`, `REPORT`), wallet ledger, and CLI entry point (`python -m parking.cli`). |
