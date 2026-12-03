@@ -127,7 +127,7 @@ Suppose a **`CAR` monthly pass holder** (`pass_id=P01`, valid, matching plate) e
 8. **`[ASSUMPTION]` Grace exclusivity & inclusivity:** Grace applies to `stay_minutes <= 15` (so exactly 15 minutes is Rs 0 parking fee). Lost-ticket and pass-holder stays ignore grace. Any EV energy actually consumed is still billed.
 9. **`[ASSUMPTION]` Non-EV in EV bay surcharge lock & overflow order:** Non-EV `CAR` tries `CAR` -> `SUV` -> `EV_CAR` (only when both `CAR` and `SUV` are full). Once assigned an `EV_CAR` bay, the Rs 50 surcharge is locked for that visit even if a `CAR` bay frees up before exit.
 10. **`[ASSUMPTION]` EV SUV fallback:** An EV `SUV` prefers `EV_CAR`; if full, it falls back to `SUV` (not `CAR`, obeying BR-04) without charging. `TWO_WHEELER` cannot set `is_ev=True` for `EV_CAR` bays.
-11. **`[ASSUMPTION]` Reserved-bay capacity & fee:** A valid hourly reservation for `plate` at the entry hour admits the vehicle even if public bays of that type are full (treated as a pre-allocated slot), and charges `Rs 20 * ceil(stay_minutes / 60)` extra.
+11. **`[ASSUMPTION]` Reserved-bay capacity & fee:** A valid hourly reservation for `plate` at the entry hour is consumed on admission (`reserved=True`) even if a physical bay is free (or via a pre-allocated slot when walk-in bays are full), and charges `Rs 20 * ceil(stay_minutes / 60)` extra.
 12. **`[ASSUMPTION]` Overstay for pass holders:** Continuous stay `> 72h` (`> 4320` min) flags `OVERSTAY` for all vehicles. Non-pass vehicles pay `Rs 100 * ceil((stay_minutes - 4320) / 1440)`; valid active pass holders are flagged `OVERSTAY` with Rs 0 surcharge.
 13. **`[ASSUMPTION]` GST scope & rounding:** All calculations use Python `Decimal`. 18% GST applies to parking slabs/night rate, Rs 50 EV-bay surcharge, Rs 100 pass misuse fee, Rs 20/h reservation fee, overstay fee, lost-ticket fee, and EV idle fee. 5% GST applies to EV energy fees. Each GST line is rounded separately to 2 decimal places using `ROUND_HALF_UP`.
 14. **`[ASSUMPTION]` Wallet insufficient balance outcome:** If `payment_mode == WALLET` and `wallet_balance < grand_total`, payment fails with `INSUFFICIENT_WALLET_BALANCE`; partial payment is rejected and wallet balance stays unchanged.
@@ -174,10 +174,11 @@ classDiagram
     class ExitRequest {
         +str plate
         +datetime exit_time
+        +PaymentMode payment_mode
         +bool lost_ticket
         +str pass_id
-        +PaymentMode payment_mode
         +Decimal wallet_balance
+        +Decimal amount_paid
     }
 
     class BillLine {
@@ -190,12 +191,15 @@ classDiagram
 
     class Receipt {
         +str receipt_id
+        +str visit_id
         +str plate
         +datetime entry_time
         +datetime exit_time
         +list~BillLine~ lines
-        +Decimal parking_gst_18
-        +Decimal ev_gst_5
+        +Decimal parking_idle_subtotal
+        +Decimal gst_18
+        +Decimal ev_energy_subtotal
+        +Decimal gst_5
         +Decimal grand_total
         +bool overstay_flagged
         +PaymentMode payment_mode
@@ -203,7 +207,9 @@ classDiagram
 
     class GarageManager {
         +admit(plate, vehicle_type, is_ev, entry_time) Visit
-        +release(bay_id) None
+        +record_charge(plate, kwh_used, charge_complete_time) Visit
+        +get_active_visit(plate) Visit
+        +release_visit(plate) Visit
         +add_reservation(plate, hour_start) None
     }
 
