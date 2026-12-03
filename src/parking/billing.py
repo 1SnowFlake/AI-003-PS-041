@@ -254,6 +254,11 @@ def settle_payment(receipt: Receipt, exit_request: ExitRequest) -> Optional[Deci
     """Validate payment mode and full balance; return new wallet balance if WALLET (BR-27, BR-28)."""
     if not isinstance(exit_request.payment_mode, PaymentMode):
         raise ValueError(f"Unsupported payment mode: {exit_request.payment_mode}")
+    if exit_request.amount_paid is not None and exit_request.amount_paid < receipt.grand_total:
+        raise ValueError(
+            f"PARTIAL_PAYMENT_NOT_ALLOWED: need Rs {receipt.grand_total}, "
+            f"tendered Rs {exit_request.amount_paid}"
+        )
     if exit_request.payment_mode == PaymentMode.WALLET:
         if exit_request.wallet_balance is None or exit_request.wallet_balance < receipt.grand_total:
             raise ValueError(

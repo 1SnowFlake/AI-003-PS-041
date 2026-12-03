@@ -152,6 +152,7 @@ class ExitRequest:
     lost_ticket: bool = False
     pass_id: Optional[str] = None
     wallet_balance: Optional[Decimal] = None
+    amount_paid: Optional[Decimal] = None
 
 
 @dataclass(frozen=True)
