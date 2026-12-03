@@ -115,6 +115,7 @@ class GarageManager:
                 rejection_reason=f"Vehicle {clean_plate} is already parked",
             )
 
+        has_res = self.has_reservation(clean_plate, entry_time)
         preferences = bay_preference_order(vehicle_type, is_ev)
         free_bay = self._find_free_bay(preferences)
         if free_bay is not None:
@@ -140,11 +141,15 @@ class GarageManager:
                 entry_time=entry_time,
                 state=SessionState.PARKED,
                 bay_assignment=assignment,
+                reserved=has_res,
             )
+            if has_res:
+                self.reservations.discard((clean_plate, _hour_key(entry_time)))
             self.active_visits[clean_plate] = visit
             return visit
 
-        if self.has_reservation(clean_plate, entry_time):
+        if has_res:
+            self.reservations.discard((clean_plate, _hour_key(entry_time)))
             return self._admit_reserved(visit_id, clean_plate, vehicle_type, is_ev, entry_time)
 
         return Visit(
