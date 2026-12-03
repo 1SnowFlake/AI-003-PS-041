@@ -281,3 +281,56 @@ All modules are owned by **`1SnowFlake`** and live under `src/parking/`:
 | **Billing Module** | `src/parking/billing.py` | Time helpers, ordered `RULE_PIPELINE` of pure rule functions (grace, 24h blocks, slabs, cap, night rate, lost ticket, pass 06:00–23:00 split, overstay, EV energy/idle, GST 18%/5%, payment/wallet settlement: BR-08 to BR-28). |
 | **Reporting Module** | `src/parking/reporting.py` | Deterministic plain-text exit receipt formatter (line items, pass coverage, GST 18% & 5% separate lines, overstay flag) and daily collection report grouped by payment mode. |
 | **IO / CLI Module** | `src/parking/cli.py` | Line-based command-file parser (`CONFIG`, `RESERVE`, `PASS_ISSUE`, `PASS_RENEW`, `ENTER`, `CHARGE`, `EXIT`, `REPORT`), wallet ledger, and CLI entry point (`python -m parking.cli`). |
+
+---
+
+## 8. Edge-Case Table
+
+| Edge Case | Input Scenario | Rule IDs | Expected Outcome | Step-by-Step Amounts (Rs) |
+|---|---|---|---|---|
+| **Exact 15-min exit** | Regular `CAR`, entry `10:00`, exit `10:15` (15m) | BR-08 | Free grace exit | Base = `0.00`, GST 18% = `0.00`, Total = `0.00` |
+| **19:59 vs 20:00 night boundary** | `CAR` A enters `19:59`, exits `08:59` next day (13h); `CAR` B enters `20:00`, exits `08:59` next day (12h 59m) | BR-10, BR-13, BR-14, BR-25 | A misses night window (pays 24h cap); B gets night flat rate | A: raw `370` -> cap `300.00`, GST 18% = `54.00`, Total = **`354.00`**. B: night flat = `150.00`, GST 18% = `27.00`, Total = **`177.00`** |
+| **2h vs 2h 01m stay** | `CAR` A stays `120` min; `CAR` B stays `121` min | BR-10, BR-25 | A stays in 1st slab; B crosses into 3rd started hour | A: `40.00` + GST `7.20` = **`47.20`**. B: `40 + 30 = 70.00` + GST `12.60` = **`82.60`** |
+| **26-hour stay across 2 blocks** | `CAR` enters Day 1 `10:00`, exits Day 2 `12:00` (26h) | BR-10, BR-13, BR-25 | Block 1 (24h) capped at `300`; Block 2 (2h) = `40` | `300.00 + 40.00 = 340.00`, GST 18% = `61.20`, Total = **`401.20`** |
+| **Pass bought on 30th of 31-day month** | `CAR` pass issued on `2026-07-30` (July has 31 days) | BR-17 | Pro-rated for 2 remaining inclusive days (`30, 31`) on 30-day basis, rounded up | `ceil(2500 * 2 / 30) = ceil(166.67)` = **`167`** (`TWO_WHEELER`: **`54`**) |
+| **Pass crossing 06:00 and 23:00** | `CAR` pass holder enters `05:30`, exits `23:30` same day | BR-09, BR-10, BR-18, BR-25 | `06:00–23:00` free; `05:30–06:00` (30m) + `23:00–23:30` (30m) = 60m uncovered | 60m = 1 started hour -> `40.00`, GST 18% = `7.20`, Total = **`47.20`** |
+| **EV leaves at 120m after 100%** | EV `CAR` in `EV_CAR` bay, 2h stay, `20 kWh`, hits 100% at `12:00`, exits `14:00` (120m idle) | BR-21, BR-22, BR-25, BR-26 | `120 <= 120` -> Rs 0 idle fee; parking + energy billed | Parking `40.00` (GST 18% `7.20`) + Energy `20 * 18 = 360.00` (GST 5% `18.00`) = **`425.20`** |
+| **Non-EV in EV bay when CAR frees** | Non-EV `CAR` gets `EV_CAR` bay at `10:00` (all CAR/SUV full); a `CAR` exits at `10:15`; non-EV exits `12:00` | BR-02, BR-03, BR-25 | Rs 50 surcharge locked at entry, still charged at exit | Slab `40.00` + EV-bay surcharge `50.00` = `90.00`, GST 18% = `16.20`, Total = **`106.20`** |
+| **Lost ticket unknown plate** | Exit with `lost_ticket=True` for unparked plate `KA99ZZ0000` | BR-16 | Explicit rejection error | `ERROR: UNKNOWN_PLATE_LOST_TICKET` |
+| **Pass 2nd misuse -> suspended** | Pass for `KA01AA1111` used twice by `KA01BB2222`, then once by `KA01AA1111` | BR-19, BR-20 | Misuse 1 & 2 pay slab + Rs 100; pass becomes `SUSPENDED`; 3rd use rejected | Misuse: `40 + 100 = 140` + GST `25.20` = `165.20`. 3rd visit: `PASS_SUSPENDED`, normal `47.20` |
+| **Wallet insufficient balance** | Grand total `236.00`, `WALLET` balance `200.00` | BR-27, BR-28 | Payment rejected, balance stays `200.00` | `ERROR: INSUFFICIENT_WALLET_BALANCE` |
+
+---
+
+## 9. Test Plan Table
+
+| BR ID | Test Scenario | Expected Result |
+|---|---|---|
+| **BR-01** | EV `CAR` prefers `EV_CAR`; falls back to `CAR` with `can_charge=False`; EV `SUV` falls back to `SUV`. | Bay type matches preference/fallback and `can_charge` is set properly. |
+| **BR-02** | Non-EV `CAR` tries `CAR`, then `SUV`, and uses `EV_CAR` only when both `CAR` and `SUV` are full. | Non-EV `CAR` takes `SUV` if available; only takes `EV_CAR` when `CAR=0` and `SUV=0`. |
+| **BR-03** | Non-EV `CAR` in `EV_CAR` bay pays Rs 50 even after another `CAR` bay frees up before exit. | Receipt includes `EV_BAY_SURCHARGE` Rs 50.00 + 18% GST. |
+| **BR-04** | Non-EV `SUV` rejected when `SUV` bays are full even if `CAR` bays are free. | Entry state is `REJECTED` (never placed in `CAR` bay). |
+| **BR-05** | `TWO_WHEELER` rejected when `TWO_WHEELER` bays are full even if `CAR` bays are free. | Entry state is `REJECTED`. |
+| **BR-06** | Vehicle rejected when eligible bays are full and no reservation exists. | `Visit.state == REJECTED` with clear capacity error message. |
+| **BR-07** | Reserved plate admitted when walk-in bays are full; billed Rs 20 per started hour. | Admitted (`PARKED`); 2h 15m stay adds `3 * 20 = Rs 60` reservation fee. |
+| **BR-08** | Regular `CAR` exits at exactly 15 minutes (`<= 15m`). | Parking fee = Rs 0.00. |
+| **BR-09** | Lost-ticket exit at 10m and pass exit at 10m outside window do not get grace. | Lost ticket pays Rs 500 min; pass exit at 23:10 pays 1h outside slab. |
+| **BR-10** | `CAR` stays 2h 00m vs 2h 01m. | 2h 00m = Rs 40; 2h 01m = Rs 70. |
+| **BR-11** | `SUV` stays 3h 00m and 12h 00m. | 3h = `60 + 45 = Rs 105`; 12h hits cap Rs 450. |
+| **BR-12** | `TWO_WHEELER` stays 2h 00m and 4h 30m. | 2h = Rs 15; 4h 30m = `15 + 3*10 = Rs 45`. |
+| **BR-13** | `CAR` stays 26h across two 24h blocks (`24h + 2h`). | Block 1 capped Rs 300 + Block 2 Rs 40 = Rs 340. |
+| **BR-14** | `CAR` enters `19:59` vs `20:00` and exits `08:59` next day; also short night stay `< Rs 150`. | `19:59` pays Rs 300; `20:00` pays Rs 150; 1h night stay pays Rs 40 (`min(40, 150)`). |
+| **BR-15** | Lost ticket on parked `CAR` (2h stay vs 24h stay) and `TWO_WHEELER`. | `max(40, 500) = 500` for `CAR`; `max(15, 200) = 200` for `TWO_WHEELER`. |
+| **BR-16** | Lost ticket for plate not in active log. | Explicit `UNKNOWN_PLATE_LOST_TICKET` error raised/returned. |
+| **BR-17** | Monthly pass issue on 1st vs 30th of 31-day month (`CAR` & `TWO_WHEELER`). | Day 1 = Rs 2500/800; Day 30 = Rs 167/54. |
+| **BR-18** | Pass holder enters `05:30` and exits `23:30` same day; and `20:00` to `08:30` next day. | `05:30–23:30` bills 60m = Rs 40; `20:00–08:30` bills `min(190, 150) = Rs 150`. |
+| **BR-19** | Different plate uses an active pass. | Coverage denied, Rs 100 misuse fee added, `misuse_count == 1`. |
+| **BR-20** | Second misuse suspends pass; subsequent owner visit gets error & normal bill. | `status == SUSPENDED` after 2nd misuse; 3rd visit billed normally with `PASS_SUSPENDED` note. |
+| **BR-21** | EV charges `22.5 kWh` in `EV_CAR` bay; EV in fallback `CAR` bay cannot charge. | `22.5 * 18 = Rs 405.00` energy fee; fallback `CHARGE` returns error. |
+| **BR-22** | EV leaves at `120` min vs `121` min vs `400` min after 100% charge. | 120m = Rs 0; 121m = Rs 2; 400m = `(400-120)*2 = 560` -> capped at Rs 400. |
+| **BR-23** | Stay of `72h 00m` vs `72h 01m`. | `72h 00m`: `overstay_flagged=False`; `72h 01m`: `overstay_flagged=True`. |
+| **BR-24** | Non-pass `75h` stay vs pass holder `75h` stay. | Non-pass gets Rs 100 overstay surcharge; pass holder flagged with Rs 0 surcharge. |
+| **BR-25** | 18% GST on parking + surcharges + EV idle with half-up rounding. | Exact `Decimal` 2-dp 18% GST line matches expected value. |
+| **BR-26** | 5% GST on EV energy shown separately from 18% parking/idle GST. | Receipt shows separate `GST_18` and `GST_5` lines. |
+| **BR-27** | Payment in `CASH`, `CARD`, `UPI`, `WALLET`, and rejected partial payment. | All 4 modes succeed on full amount; partial payment rejected. |
+| **BR-28** | `WALLET` payment when balance `< grand_total` vs `>= grand_total`. | Rejected when short (balance unchanged); deducted when sufficient. |
