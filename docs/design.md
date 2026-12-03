@@ -62,3 +62,72 @@
 | **BR-26** | 5% GST applies to EV energy fees (`ROUND_HALF_UP` to 2 decimal places), printed as a separate receipt line. | `ev_energy_subtotal` | EV energy Rs 405.00 -> 5% GST = `Rs 20.25`. |
 | **BR-27** | Payment must be `CASH`, `CARD`, `UPI`, or `WALLET` and must cover the full grand total in one transaction (no partial payments). | `payment_mode`, `amount_paid`, `grand_total` | Grand total Rs 236.00 paid via `UPI` -> `PAID`. Partial Rs 100 -> rejected. |
 | **BR-28** | For `WALLET` payments, if `wallet_balance < grand_total`, payment fails with `INSUFFICIENT_WALLET_BALANCE` and the wallet is not debited. | `wallet_balance`, `grand_total` | Grand total Rs 236.00, wallet Rs 200.00 -> rejected, wallet remains Rs 200.00. |
+
+---
+
+## 3. Billing Evaluation Order
+
+Every exit runs through a fixed, ordered list of pure rule functions (our billing pipeline):
+
+1. **Plate Lookup & Lost-Ticket Check (BR-15, BR-16):** Find the active visit by exact plate match. If `lost_ticket=True` and no match exists, stop with `UNKNOWN_PLATE_LOST_TICKET`.
+2. **Pass Validation & Misuse Check (BR-17, BR-19, BR-20):** If a `pass_id` is given:
+   - If expired or `SUSPENDED`: reject coverage (`has_valid_pass = False`), record warning/error.
+   - If `pass.plate != visit.plate`: reject coverage, add Rs 100 misuse surcharge, increment `misuse_count` (and suspend if `misuse_count >= 2`).
+   - Otherwise: `has_valid_pass = True`.
+3. **Grace Period Check (BR-08, BR-09):** If `not lost_ticket` and `not has_valid_pass` and `total_minutes <= 15`: base parking fee is Rs 0 (skip steps 4–7; surcharges/EV energy still evaluated if applicable).
+4. **Pass Coverage Window Split (BR-18):** Partition the stay into 24-hour blocks from entry. If `has_valid_pass=True`, strip out all minutes inside `06:00–23:00` daily and keep only the uncovered minutes (`23:00–06:00`) in each 24-hour block. Otherwise keep all minutes.
+5. **Slab Calculation & 24-Hour Cap (BR-10, BR-11, BR-12, BR-13):** For each 24-hour block, calculate the slab charge from its billable minutes (`ceil` to started hours) and cap each block independently at the daily cap (`Rs 300 CAR / Rs 450 SUV / Rs 80 TWO_WHEELER`). Sum the capped block amounts to get `slab_fee`.
+6. **Night Flat Rate Comparison (BR-14):** If the stay is a single-night stay (`< 24h`), entered between `20:00` and `06:00` (inclusive), and exited strictly before `09:00` of that night's morning (and `billable_minutes > 0`), compare `slab_fee` against the flat night rate (`Rs 150 CAR / Rs 225 SUV / Rs 50 TWO_WHEELER`) and take `min(slab_fee, night_flat_rate)`.
+7. **Lost-Ticket Minimum Floor (BR-15):** If `lost_ticket=True`, set `base_parking_fee = max(parking_fee_so_far, lost_ticket_minimum)`.
+8. **Surcharges & Overstay (BR-03, BR-07, BR-23, BR-24):**
+   - Add Rs 50 if non-EV car was assigned to an `EV_CAR` bay at entry.
+   - Add `Rs 20 * ceil(total_minutes / 60)` if admitted via a reserved-bay booking.
+   - Add Rs 100 pass misuse fee if triggered in step 2.
+   - Flag `OVERSTAY` if `total_minutes > 72h`; if `not has_valid_pass`, add `Rs 100 * ceil((total_minutes - 72h) / 24h)`.
+9. **EV Energy & Idle Fees (BR-21, BR-22):**
+   - `ev_energy_fee = kwh_used * Rs 18` (only in `EV_CAR` bay).
+   - `ev_idle_fee = min(Rs 400, max(0, idle_minutes_after_100pct - 120) * Rs 2)`.
+10. **GST Calculation (BR-25, BR-26):**
+    - `parking_and_idle_subtotal = base_parking_fee + surcharges + overstay + ev_idle_fee`.
+    - `gst_18 = round_2dp(parking_and_idle_subtotal * 0.18)` (`ROUND_HALF_UP`).
+    - `gst_5 = round_2dp(ev_energy_fee * 0.05)` (`ROUND_HALF_UP`).
+    - `grand_total = parking_and_idle_subtotal + gst_18 + ev_energy_fee + gst_5`.
+11. **Payment Settlement (BR-27, BR-28):** Validate mode (`CASH`, `CARD`, `UPI`, `WALLET`) and full amount; for `WALLET`, verify `balance >= grand_total` before deducting.
+
+### Worked Example: Night Rate + Slab Cap + Pass Coverage Together
+
+Suppose a **`CAR` monthly pass holder** (`pass_id=P01`, valid, matching plate) enters at **`20:00` on Day 1** and exits at **`08:30` on Day 2** (`12 hours 30 minutes = 750 minutes`), paying by `UPI`.
+
+| Step | Calculation | Amount (Rs) |
+|---|---|---|
+| Full stay (for reference) | 12h 30m = 13 started hours -> `40 + 11 * 30 = 370`, which hits the **24h slab cap** (`300`). | *(ref: 300.00)* |
+| **Step 4: Pass coverage (BR-18)** | `20:00–23:00` (180 min) = **covered (Rs 0)**. `23:00–06:00` (420 min = 7h) = **uncovered**. `06:00–08:30` (150 min) = **covered (Rs 0)**. Billable minutes = `420 min` (7h). | — |
+| **Step 5: Slabs & 24h cap (BR-10, BR-13)** | 7 started hours -> first 2h = `40`, remaining 5h = `5 * 30 = 150`. Raw slab = `40 + 150 = 190`. Apply 24h block cap (`300`): `min(190, 300) = 190`. | 190.00 |
+| **Step 6: Night rate check (BR-14)** | Entry `20:00` is in `[20:00, 06:00]`, exit `08:30 < 09:00` next day, stay `< 24h`. Night flat = `150`. Compare: `min(190, 150) = 150`. | **150.00** |
+| **Step 8–9: Surcharges & EV** | None. | 0.00 |
+| **Step 10: GST (BR-25, BR-26)** | `18%` of `150.00` = `27.00`. EV energy GST (`5%`) = `0.00`. | 27.00 |
+| **Total Payable (BR-27)** | `150.00 + 27.00` = **Rs 177.00** via `UPI`. | **177.00** |
+
+**Why this evaluation order is correct:**
+1. **Pass coverage runs BEFORE slabs** because the pass holder already paid for `06:00–23:00`; subtracting hours after slab pricing would be ambiguous (first-2h Rs 40 vs extra-hour Rs 30).
+2. **24-hour cap runs on the slab amount** so no single 24-hour block ever exceeds Rs 300 (`CAR`).
+3. **Night rate runs LAST via `min(slab_fee, night_flat)`** because BR-14 gives the flat night rate *"if that is lower"*. If the pass holder had stayed only `22:30–23:30` (30 uncovered min -> Rs 40 slab), `min(40, 150) = Rs 40` avoids overcharging them Rs 150; for 7 uncovered hours (`Rs 190`), `min(190, 150) = Rs 150` gives them the promised night discount.
+
+---
+
+## 4. Ambiguities & Chosen Defaults (`[ASSUMPTION]`)
+
+1. **`[ASSUMPTION]` Night rate for SUV & TWO_WHEELER:** Problem specifies Rs 150 for `CAR`. Since `SUV` slabs are 1.5x `CAR`, `SUV` night rate = `Rs 225`. `TWO_WHEELER` night rate = `Rs 50` (roughly 1/3 of CAR, matching 15/40 and 10/30, and below its Rs 80 daily cap).
+2. **`[ASSUMPTION]` Night entry window boundary & midnight crossing:** "Entry between 20:00 and 06:00 and exit before 09:00 next day" means: entry in `[20:00, 23:59]` exiting strictly `< 09:00` the next calendar day, OR entry in `[00:00, 06:00]` inclusive exiting strictly `< 09:00` the same morning, with total stay `< 24h`. Entry at `19:59` does not qualify; entry at `20:00` qualifies.
+3. **`[ASSUMPTION]` Lost-ticket minimum for SUV & EV:** `CAR` is Rs 500 and `TWO_WHEELER` is Rs 200. `SUV` uses the 1.5x rule -> `Rs 750`. An EV `CAR` uses `CAR` minimum (`Rs 500`); an EV `SUV` uses `SUV` minimum (`Rs 750`).
+4. **`[ASSUMPTION]` Lost ticket with unknown plate:** Exact plate match is required (after `.strip().upper()`). If no active session exists for that plate, the system rejects the exit with `UNKNOWN_PLATE_LOST_TICKET`.
+5. **`[ASSUMPTION]` Pro-rating on the 30th of a 31-day month:** Monthly passes run for the calendar month of purchase. Remaining inclusive days = `days_in_month - purchase_day + 1`. On the 30th of a 31-day month, `31 - 30 + 1 = 2` days remain, billed at `ceil(monthly_fee * 2 / 30)` (e.g. `CAR`: `Rs 167`, `TWO_WHEELER`: `Rs 54`). Buying on day 1 of a 31-day month is capped at 100% (`monthly_fee`).
+6. **`[ASSUMPTION]` Monthly pass rate for SUV:** `1.5 * 2500 = Rs 3,750`. Renewal extends for the next calendar month at full monthly rate; a `SUSPENDED` pass cannot be used in the current month and resets `misuse_count = 0` only upon renewal for a new month.
+7. **`[ASSUMPTION]` Pass outside-window calculation:** When a pass stay crosses `06:00` or `23:00`, each 24-hour block from entry keeps only the minutes outside `[06:00, 23:00]` (minute-by-minute intersection with `[23:00, 06:00)`), sums them per block, and applies slab rates (`ceil(uncovered_minutes / 60)` started hours), block cap, and night rate comparison.
+8. **`[ASSUMPTION]` Grace exclusivity & inclusivity:** Grace applies to `stay_minutes <= 15` (so exactly 15 minutes is Rs 0 parking fee). Lost-ticket and pass-holder stays ignore grace. Any EV energy actually consumed is still billed.
+9. **`[ASSUMPTION]` Non-EV in EV bay surcharge lock & overflow order:** Non-EV `CAR` tries `CAR` -> `SUV` -> `EV_CAR` (only when both `CAR` and `SUV` are full). Once assigned an `EV_CAR` bay, the Rs 50 surcharge is locked for that visit even if a `CAR` bay frees up before exit.
+10. **`[ASSUMPTION]` EV SUV fallback:** An EV `SUV` prefers `EV_CAR`; if full, it falls back to `SUV` (not `CAR`, obeying BR-04) without charging. `TWO_WHEELER` cannot set `is_ev=True` for `EV_CAR` bays.
+11. **`[ASSUMPTION]` Reserved-bay capacity & fee:** A valid hourly reservation for `plate` at the entry hour admits the vehicle even if public bays of that type are full (treated as a pre-allocated slot), and charges `Rs 20 * ceil(stay_minutes / 60)` extra.
+12. **`[ASSUMPTION]` Overstay for pass holders:** Continuous stay `> 72h` (`> 4320` min) flags `OVERSTAY` for all vehicles. Non-pass vehicles pay `Rs 100 * ceil((stay_minutes - 4320) / 1440)`; valid active pass holders are flagged `OVERSTAY` with Rs 0 surcharge.
+13. **`[ASSUMPTION]` GST scope & rounding:** All calculations use Python `Decimal`. 18% GST applies to parking slabs/night rate, Rs 50 EV-bay surcharge, Rs 100 pass misuse fee, Rs 20/h reservation fee, overstay fee, lost-ticket fee, and EV idle fee. 5% GST applies to EV energy fees. Each GST line is rounded separately to 2 decimal places using `ROUND_HALF_UP`.
+14. **`[ASSUMPTION]` Wallet insufficient balance outcome:** If `payment_mode == WALLET` and `wallet_balance < grand_total`, payment fails with `INSUFFICIENT_WALLET_BALANCE`; partial payment is rejected and wallet balance stays unchanged.
